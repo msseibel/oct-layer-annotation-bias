@@ -1,0 +1,375 @@
+{
+ "_doc": "Evaluation-only split file for labelled OOD sets that are not in data/splits_injection_v1.json.",
+ "version": "eval_ood_v1",
+ "min_valid_frac": 0.5,
+ "eval_only": [
+  "chiu2015",
+  "chiu2015_r2"
+ ],
+ "datasets": {
+  "chiu2015": {
+   "folder": "Chiu2015_sitk",
+   "subjects": {
+    "train": [],
+    "valid": [],
+    "test": [
+     "Subject_01",
+     "Subject_02",
+     "Subject_03",
+     "Subject_04",
+     "Subject_05",
+     "Subject_06",
+     "Subject_07",
+     "Subject_08",
+     "Subject_09",
+     "Subject_10"
+    ]
+   },
+   "volumes": {
+    "train": [],
+    "valid": [],
+    "test": [
+     "Chiu2015_sitk/Subject_01",
+     "Chiu2015_sitk/Subject_02",
+     "Chiu2015_sitk/Subject_03",
+     "Chiu2015_sitk/Subject_04",
+     "Chiu2015_sitk/Subject_05",
+     "Chiu2015_sitk/Subject_06",
+     "Chiu2015_sitk/Subject_07",
+     "Chiu2015_sitk/Subject_08",
+     "Chiu2015_sitk/Subject_09",
+     "Chiu2015_sitk/Subject_10"
+    ]
+   },
+   "bscans": {
+    "Chiu2015_sitk/Subject_01": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_02": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_03": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_04": [
+     6,
+     11,
+     16,
+     21,
+     24,
+     26,
+     28,
+     31,
+     36,
+     41,
+     46
+    ],
+    "Chiu2015_sitk/Subject_05": [
+     8,
+     13,
+     18,
+     23,
+     26,
+     28,
+     30,
+     33,
+     38,
+     43,
+     48
+    ],
+    "Chiu2015_sitk/Subject_06": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_07": [
+     11,
+     16,
+     21,
+     26,
+     29,
+     31,
+     33,
+     36,
+     41,
+     46,
+     51
+    ],
+    "Chiu2015_sitk/Subject_08": [
+     8,
+     13,
+     18,
+     23,
+     26,
+     28,
+     30,
+     33,
+     38,
+     43,
+     48
+    ],
+    "Chiu2015_sitk/Subject_09": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_10": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ]
+   },
+   "diagnosis": {
+    "Subject_01": "DME",
+    "Subject_02": "DME",
+    "Subject_03": "DME",
+    "Subject_04": "DME",
+    "Subject_05": "DME",
+    "Subject_06": "DME",
+    "Subject_07": "DME",
+    "Subject_08": "DME",
+    "Subject_09": "DME",
+    "Subject_10": "DME"
+   },
+   "notes": [
+    "labels boundaries_1.npy; all volumes test"
+   ]
+  },
+  "chiu2015_r2": {
+   "folder": "Chiu2015_sitk",
+   "subjects": {
+    "train": [],
+    "valid": [],
+    "test": [
+     "Subject_01",
+     "Subject_02",
+     "Subject_03",
+     "Subject_04",
+     "Subject_05",
+     "Subject_06",
+     "Subject_07",
+     "Subject_08",
+     "Subject_09",
+     "Subject_10"
+    ]
+   },
+   "volumes": {
+    "train": [],
+    "valid": [],
+    "test": [
+     "Chiu2015_sitk/Subject_01",
+     "Chiu2015_sitk/Subject_02",
+     "Chiu2015_sitk/Subject_03",
+     "Chiu2015_sitk/Subject_04",
+     "Chiu2015_sitk/Subject_05",
+     "Chiu2015_sitk/Subject_06",
+     "Chiu2015_sitk/Subject_07",
+     "Chiu2015_sitk/Subject_08",
+     "Chiu2015_sitk/Subject_09",
+     "Chiu2015_sitk/Subject_10"
+    ]
+   },
+   "bscans": {
+    "Chiu2015_sitk/Subject_01": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_02": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_03": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_04": [
+     6,
+     11,
+     16,
+     21,
+     24,
+     26,
+     28,
+     31,
+     36,
+     41,
+     46
+    ],
+    "Chiu2015_sitk/Subject_05": [
+     8,
+     13,
+     18,
+     23,
+     26,
+     28,
+     30,
+     33,
+     38,
+     43,
+     48
+    ],
+    "Chiu2015_sitk/Subject_06": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_07": [
+     11,
+     16,
+     21,
+     26,
+     29,
+     31,
+     33,
+     36,
+     41,
+     46,
+     51
+    ],
+    "Chiu2015_sitk/Subject_08": [
+     8,
+     13,
+     18,
+     23,
+     26,
+     28,
+     30,
+     33,
+     38,
+     43,
+     48
+    ],
+    "Chiu2015_sitk/Subject_09": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ],
+    "Chiu2015_sitk/Subject_10": [
+     10,
+     15,
+     20,
+     25,
+     28,
+     30,
+     32,
+     35,
+     40,
+     45,
+     50
+    ]
+   },
+   "diagnosis": {
+    "Subject_01": "DME",
+    "Subject_02": "DME",
+    "Subject_03": "DME",
+    "Subject_04": "DME",
+    "Subject_05": "DME",
+    "Subject_06": "DME",
+    "Subject_07": "DME",
+    "Subject_08": "DME",
+    "Subject_09": "DME",
+    "Subject_10": "DME"
+   },
+   "notes": [
+    "labels boundaries_2.npy; all volumes test"
+   ]
+  }
+ }
+}

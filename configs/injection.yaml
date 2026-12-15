@@ -1,0 +1,13 @@
+# Injected-bias experiments (base of inj7.yaml). Everything else as config.yaml.
+defaults:
+  - config
+  - _self_
+
+arm: inj_S0                        # data/label_ops/inj_*.json (simple_sdnet/tools/make_injection_ops.py)
+frame: iowa
+splits_json: data/splits_injection_v1.json
+train_datasets: [octa500_6mm, octa500_3mm, doctr_spectralis, a2a, hcms, oct5k]   # HEG, AROI: test only
+readout: raw                       # CE does not train the ordering; ordered is logged alongside
+loss:
+  type: ce
+run_label: inj/${arm}

@@ -1,0 +1,708 @@
+{
+ "arm": "edge",
+ "doc": "Write the per-arm label operations of the three convention experiments to data/label_ops/.\n\nEach arm lists, per training dataset and per STORED line, a row shift (px, + = deeper) and one\nlateral shift per dataset (columns; new(x) = line(x - s), as sanity_checks.shift_x). They are\napplied to the stored boundaries before any augmentation (simple_sdnet.data.LabelFrame).\n\n  native  the labels as stored. Nothing changed.\n  fixed   deterministic storage / geometry errors removed (report section 0):\n            * 1-based MATLAB row index stored unchanged -> -1 px on every line:\n              A2A, HCMS (confirmed), HEG (likely)          [report 1e, conventions_all.INDEX_SHIFT]\n            * OCT5k labels half a column off the image (resize centre/edge mix-up)\n              -> lateral -0.5 column                       [report 0b, sanity_checks shift scan]\n  edge    fixed + every harmonised line moved onto the image edge of its interface: the steepest\n          rise / fall of the intensity profile (bootstrap_conventions.EDGE). The offset per\n          (dataset, line) is the median over healthy B-scans of (edge - index-corrected line),\n          from the audit's per-B-scan landmarks (all_surfaces_landmarks_indexcorrected_healthy.json);\n          OCTA500 3mm from octa500_fov_check.json (the audit measured only 6mm, and 3mm differs by\n          ~3 px). A line is moved only if its 95% cluster-bootstrap CI is at most MAX_CI_PX wide and\n          the median is not at the search-window limit; otherwise it keeps its `fixed` position and\n          the reason is written down. The two inner-RPE slots are not moved: OS_RPE has no single\n          edge (it sits in a dark gap above the RPE), and the IB_RPE rise is not robust (95% CI\n          1.3-4.7 px wide in 3 of its 4 sets). So 7 interfaces are harmonised: ILM, RNFL/GCL,\n          IPL/INL, INL/OPL, OPL/ONL, EZ onset, BM.\n\nNo model output enters these numbers.\n\nRun locally or on ailab2 (numpy only):  python3 simple_sdnet/tools/make_label_ops.py",
+ "datasets": {
+  "octa500_6mm": {
+   "row_shift_px": [
+    2.286,
+    3.952,
+    3.888,
+    4.405,
+    0.0,
+    4.077
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 2.286477282643318,
+     "ci_px": [
+      2.2585547901690006,
+      2.31391304731369
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [ILM][OCTA500]",
+     "edge_shift_px": 2.286477282643318
+    },
+    {
+     "index": 1,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 3.952162416651845,
+     "ci_px": [
+      3.773481547832489,
+      4.074660429358483
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [IPL/INL][OCTA500]",
+     "edge_shift_px": 3.952162416651845
+    },
+    {
+     "index": 2,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 3.888003446161747,
+     "ci_px": [
+      3.769928440451622,
+      4.025077393325046
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [OPL/ONL (OPL_HFL)][OCTA500]",
+     "edge_shift_px": 3.888003446161747
+    },
+    {
+     "index": 3,
+     "slot": "EZ",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 4.405271589756012,
+     "ci_px": [
+      4.290142404660583,
+      4.522045701742172
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [EZ onset (BMEIS, ISM/ISE, IS/OS)][OCTA500]",
+     "edge_shift_px": 4.405271589756012
+    },
+    {
+     "index": 4,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0,
+     "reason": "not moved: edge not robust: rise CI 1.3-4.7 px wide in 3 of 4 sets (OCTA500 6mm/3mm, OCT5k)"
+    },
+    {
+     "index": 5,
+     "slot": "BM",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 4.07701850309968,
+     "ci_px": [
+      3.990928306709975,
+      4.2130258763208985
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [BM / outer RPE][OCTA500]",
+     "edge_shift_px": 4.07701850309968
+    }
+   ]
+  },
+  "octa500_3mm": {
+   "row_shift_px": [
+    1.337,
+    1.125,
+    1.093,
+    1.288,
+    0.0,
+    1.197
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 1.337149053812027,
+     "ci_px": [
+      1.3249669820070267,
+      1.3530894815921783
+     ],
+     "n_vol": 40,
+     "n_bscans": 320,
+     "source": "octa500_fov_check.json (3mm)",
+     "edge_shift_px": 1.337149053812027
+    },
+    {
+     "index": 1,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 1.124691255390644,
+     "ci_px": [
+      1.0618775077164173,
+      1.19846810400486
+     ],
+     "n_vol": 40,
+     "n_bscans": 320,
+     "source": "octa500_fov_check.json (3mm)",
+     "edge_shift_px": 1.124691255390644
+    },
+    {
+     "index": 2,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 1.0934720039367676,
+     "ci_px": [
+      1.0459282249212265,
+      1.1477937623858452
+     ],
+     "n_vol": 40,
+     "n_bscans": 320,
+     "source": "octa500_fov_check.json (3mm)",
+     "edge_shift_px": 1.0934720039367676
+    },
+    {
+     "index": 3,
+     "slot": "EZ",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 1.287695586681366,
+     "ci_px": [
+      1.2543799579143524,
+      1.3133882284164429
+     ],
+     "n_vol": 40,
+     "n_bscans": 320,
+     "source": "octa500_fov_check.json (3mm)",
+     "edge_shift_px": 1.287695586681366
+    },
+    {
+     "index": 4,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0,
+     "reason": "not moved: edge not robust: rise CI 1.3-4.7 px wide in 3 of 4 sets (OCTA500 6mm/3mm, OCT5k)"
+    },
+    {
+     "index": 5,
+     "slot": "BM",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 1.1974764317274094,
+     "ci_px": [
+      1.1765438690781593,
+      1.2207423746585846
+     ],
+     "n_vol": 40,
+     "n_bscans": 320,
+     "source": "octa500_fov_check.json (3mm)",
+     "edge_shift_px": 1.1974764317274094
+    }
+   ]
+  },
+  "doctr_spectralis": {
+   "row_shift_px": [
+    0.362,
+    0.726,
+    0.665,
+    0.855,
+    0.375,
+    0.226,
+    0.0,
+    0.0,
+    0.821
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 0.36206959187984467,
+     "ci_px": [
+      0.23733770847320557,
+      0.4651652179658412
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [ILM][DOCTR_S]",
+     "edge_shift_px": 0.36206959187984467
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 0.7259583920240402,
+     "ci_px": [
+      0.6916502118110657,
+      0.7554333135485649
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [RNFL/GCL][DOCTR_S]",
+     "edge_shift_px": 0.7259583920240402
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 0.6650763154029846,
+     "ci_px": [
+      0.6409000754356384,
+      0.6868618130683899
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [IPL/INL][DOCTR_S]",
+     "edge_shift_px": 0.6650763154029846
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 0.8545123636722565,
+     "ci_px": [
+      0.7840096727013588,
+      0.9400974623858929
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [INL/OPL][DOCTR_S]",
+     "edge_shift_px": 0.8545123636722565
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 0.37487444281578064,
+     "ci_px": [
+      0.3528285026550293,
+      0.4132373332977295
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [OPL/ONL (OPL_HFL)][DOCTR_S]",
+     "edge_shift_px": 0.37487444281578064
+    },
+    {
+     "index": 5,
+     "slot": "EZ",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 0.22629740089178085,
+     "ci_px": [
+      0.20408783107995987,
+      0.2453138306736946
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [EZ onset (BMEIS, ISM/ISE, IS/OS)][DOCTR_S]",
+     "edge_shift_px": 0.22629740089178085
+    },
+    {
+     "index": 6,
+     "slot": null,
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 7,
+     "slot": "OS_RPE",
+     "index_shift_px": 0.0,
+     "reason": "not moved: no single image edge (sits in a dark gap above the RPE)"
+    },
+    {
+     "index": 8,
+     "slot": "BM",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": 0.8214198648929596,
+     "ci_px": [
+      0.7824708957225084,
+      0.8851479440927505
+     ],
+     "n_vol": 30,
+     "n_bscans": 180,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [BM / outer RPE][DOCTR_S]",
+     "edge_shift_px": 0.8214198648929596
+    }
+   ]
+  },
+  "a2a": {
+   "row_shift_px": [
+    -0.302,
+    -1.0,
+    -0.452
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": 0.6984673738479614,
+     "ci_px": [
+      0.6392378658056259,
+      0.7744898796081543
+     ],
+     "n_vol": 40,
+     "n_bscans": 240,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [ILM][A2A]",
+     "edge_shift_px": 0.6984673738479614
+    },
+    {
+     "index": 1,
+     "slot": "IB_RPE",
+     "index_shift_px": -1.0,
+     "reason": "not moved: edge not robust: rise CI 1.3-4.7 px wide in 3 of 4 sets (OCTA500 6mm/3mm, OCT5k)"
+    },
+    {
+     "index": 2,
+     "slot": "BM",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": 0.5483799874782562,
+     "ci_px": [
+      0.4918544590473175,
+      0.5890207588672638
+     ],
+     "n_vol": 40,
+     "n_bscans": 240,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [BM / outer RPE][A2A]",
+     "edge_shift_px": 0.5483799874782562
+    }
+   ]
+  },
+  "hcms": {
+   "row_shift_px": [
+    -0.941,
+    -1.789,
+    -1.698,
+    -0.557,
+    -1.905,
+    -1.0,
+    -1.622,
+    -1.0,
+    -2.407
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": 0.059377893805503845,
+     "ci_px": [
+      -0.1970135122537613,
+      0.3299374431371689
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [ILM][HCMS]",
+     "edge_shift_px": 0.059377893805503845
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.7891256213188171,
+     "ci_px": [
+      -0.8552485406398773,
+      -0.6743171215057373
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [RNFL/GCL][HCMS]",
+     "edge_shift_px": -0.7891256213188171
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.697953075170517,
+     "ci_px": [
+      -0.8258267045021057,
+      -0.5218318276107313
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [IPL/INL][HCMS]",
+     "edge_shift_px": -0.697953075170517
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": 0.4428553134202957,
+     "ci_px": [
+      0.3024927217513323,
+      0.5520859666168686
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [INL/OPL][HCMS]",
+     "edge_shift_px": 0.4428553134202957
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.9049133844673634,
+     "ci_px": [
+      -0.9994230717420578,
+      -0.814983993768692
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [OPL/ONL (OPL_HFL)][HCMS]",
+     "edge_shift_px": -0.9049133844673634
+    },
+    {
+     "index": 5,
+     "slot": null,
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 6,
+     "slot": "EZ",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": -0.6221533864736557,
+     "ci_px": [
+      -0.7886263430118561,
+      -0.13872909173369408
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [EZ onset (BMEIS, ISM/ISE, IS/OS)][HCMS]",
+     "edge_shift_px": -0.6221533864736557
+    },
+    {
+     "index": 7,
+     "slot": "OS_RPE",
+     "index_shift_px": -1.0,
+     "reason": "not moved: no single image edge (sits in a dark gap above the RPE)"
+    },
+    {
+     "index": 8,
+     "slot": "BM",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -1.4070209860801697,
+     "ci_px": [
+      -1.8484440296888351,
+      -0.7529014199972153
+     ],
+     "n_vol": 14,
+     "n_bscans": 84,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [BM / outer RPE][HCMS]",
+     "edge_shift_px": -1.4070209860801697
+    }
+   ]
+  },
+  "heg": {
+   "row_shift_px": [
+    -1.045,
+    -1.527,
+    -1.112,
+    -0.553,
+    -1.216,
+    -0.956,
+    -1.0,
+    -1.425
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": -0.04539402574300766,
+     "ci_px": [
+      -0.12784964218735695,
+      0.08230556920170784
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [ILM][HEG]",
+     "edge_shift_px": -0.04539402574300766
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.5265236794948578,
+     "ci_px": [
+      -0.6542317122220993,
+      -0.2448963224887848
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [RNFL/GCL][HEG]",
+     "edge_shift_px": -0.5265236794948578
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.1123465783894062,
+     "ci_px": [
+      -0.28909333869814874,
+      -0.07007722556591034
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [IPL/INL][HEG]",
+     "edge_shift_px": -0.1123465783894062
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": 0.4468681514263153,
+     "ci_px": [
+      0.1524919867515564,
+      0.5642962157726288
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [INL/OPL][HEG]",
+     "edge_shift_px": 0.4468681514263153
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.21607132256031036,
+     "ci_px": [
+      -0.4635350704193115,
+      -0.015247289091348648
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [OPL/ONL (OPL_HFL)][HEG]",
+     "edge_shift_px": -0.21607132256031036
+    },
+    {
+     "index": 5,
+     "slot": "EZ",
+     "index_shift_px": -1.0,
+     "edge": "rise",
+     "median_px": 0.04396546445786953,
+     "ci_px": [
+      -0.06275495141744614,
+      0.18600045144557953
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [EZ onset (BMEIS, ISM/ISE, IS/OS)][HEG]",
+     "edge_shift_px": 0.04396546445786953
+    },
+    {
+     "index": 6,
+     "slot": "OS_RPE",
+     "index_shift_px": -1.0,
+     "reason": "not moved: no single image edge (sits in a dark gap above the RPE)"
+    },
+    {
+     "index": 7,
+     "slot": "BM",
+     "index_shift_px": -1.0,
+     "edge": "fall",
+     "median_px": -0.42452308535575867,
+     "ci_px": [
+      -0.6680517494678497,
+      -0.27911773324012756
+     ],
+     "n_vol": 10,
+     "n_bscans": 60,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [BM / outer RPE][HEG]",
+     "edge_shift_px": -0.42452308535575867
+    }
+   ]
+  },
+  "oct5k": {
+   "row_shift_px": [
+    0.137,
+    -0.232,
+    -0.174,
+    0.0,
+    -1.656
+   ],
+   "col_shift": -0.5,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": 0.13660266995429993,
+     "ci_px": [
+      -0.04787902906537056,
+      0.27943409979343414
+     ],
+     "n_vol": 20,
+     "n_bscans": 120,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [ILM][OCT5k_1]",
+     "edge_shift_px": 0.13660266995429993
+    },
+    {
+     "index": 1,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": -0.23242011666297913,
+     "ci_px": [
+      -0.4998477101325989,
+      -0.08616477623581886
+     ],
+     "n_vol": 20,
+     "n_bscans": 120,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [OPL/ONL (OPL_HFL)][OCT5k_1]",
+     "edge_shift_px": -0.23242011666297913
+    },
+    {
+     "index": 2,
+     "slot": "EZ",
+     "index_shift_px": 0.0,
+     "edge": "rise",
+     "median_px": -0.17436906695365906,
+     "ci_px": [
+      -0.3098013699054718,
+      -0.011028639273718
+     ],
+     "n_vol": 20,
+     "n_bscans": 120,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [EZ onset (BMEIS, ISM/ISE, IS/OS)][OCT5k_1]",
+     "edge_shift_px": -0.17436906695365906
+    },
+    {
+     "index": 3,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0,
+     "reason": "not moved: edge not robust: rise CI 1.3-4.7 px wide in 3 of 4 sets (OCTA500 6mm/3mm, OCT5k)"
+    },
+    {
+     "index": 4,
+     "slot": "BM",
+     "index_shift_px": 0.0,
+     "edge": "fall",
+     "median_px": -1.6563147008419037,
+     "ci_px": [
+      -1.9017563536763191,
+      -1.4414805471897125
+     ],
+     "n_vol": 20,
+     "n_bscans": 120,
+     "source": "all_surfaces_landmarks_indexcorrected_healthy.json [BM / outer RPE][OCT5k_1]",
+     "edge_shift_px": -1.6563147008419037
+    }
+   ]
+  }
+ }
+}

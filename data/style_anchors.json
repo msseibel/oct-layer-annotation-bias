@@ -1,0 +1,248 @@
+{
+ "doc": "Base labels and anchor styles of the style-prompt experiment (claude_reports/style_prompt_protocol.md).\n\nWrites\n  data/label_ops/sp_edge.json   the `edge` arm of make_label_ops.py, recomputed with the current code:\n                                fixed (index base, OCT5k lateral) + the 7 harmonised interfaces moved\n                                onto the image edge. It differs from data/label_ops/edge.json only in\n                                DOCTR (edges measured on DOCTR-RELEASEv4, the copy simple_sdnet trains\n                                on; edge.json predates that switch, differences <= 0.08 px). edge.json\n                                is left unchanged because finished runs and the leave-one-out protocol\n                                use it.\n  data/style_anchors.json       the measured style of every dataset relative to the edge reference,\n                                in um (simple_sdnet/style.py conventions):\n                                  axial_um[slot] = (index shift + edge shift) px x the dataset's median\n                                  axial spacing (audit sign: > 0 = the stored line lies above the edge),\n                                  lateral_um = -col_shift x median lateral spacing.\n                                Applying a dataset's anchor to sp_edge labels gives back its stored lines\n                                on the 7 slots (up to the per-volume spacing). The edge reference is the\n                                zero style. HEG is test-only: its anchor exists but is not drawn in training.\n                                OCT5k graders 2 and 3 (held out, protocol test T4): the same rule on\n                                the audit landmarks of OCT5k_2 / OCT5k_3 (healthy volumes); training\n                                uses grader 1 (= the \"oct5k\" anchor).\n\nEvery main slot line must have been moved by the edge rule (else its sp_edge label is not on the edge);\nthe script stops if one was not.\n\nRun locally or on ailab2 (numpy only):  python3 simple_sdnet/tools/make_style_ops.py",
+ "slots": [
+  "ILM",
+  "RNFL_GCL",
+  "IPL_INL",
+  "INL_OPL",
+  "OPL_HFL",
+  "BMEIS",
+  "OB_RPE"
+ ],
+ "training_anchors": [
+  "edge",
+  "octa500_6mm",
+  "octa500_3mm",
+  "doctr_spectralis",
+  "a2a",
+  "hcms",
+  "oct5k"
+ ],
+ "held_out_anchors": [
+  "heg",
+  "oct5k_r2",
+  "oct5k_r3"
+ ],
+ "styles": {
+  "edge": {
+   "axial_um": {
+    "ILM": 0.0,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 0.0,
+    "INL_OPL": 0.0,
+    "OPL_HFL": 0.0,
+    "BMEIS": 0.0,
+    "OB_RPE": 0.0
+   },
+   "lateral_um": 0.0,
+   "annotated": [
+    "ILM",
+    "RNFL_GCL",
+    "IPL_INL",
+    "INL_OPL",
+    "OPL_HFL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "note": "edge reference (zero style)"
+  },
+  "octa500_6mm": {
+   "axial_um": {
+    "ILM": 7.144,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 12.35,
+    "INL_OPL": 0.0,
+    "OPL_HFL": 12.15,
+    "BMEIS": 13.766,
+    "OB_RPE": 12.741
+   },
+   "lateral_um": -0.0,
+   "annotated": [
+    "ILM",
+    "IPL_INL",
+    "OPL_HFL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.1250000465661287,
+   "lateral_um_per_px": 14.999999664723873,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "octa500_3mm": {
+   "axial_um": {
+    "ILM": 4.178,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 3.516,
+    "INL_OPL": 0.0,
+    "OPL_HFL": 3.416,
+    "BMEIS": 4.025,
+    "OB_RPE": 3.741
+   },
+   "lateral_um": -0.0,
+   "annotated": [
+    "ILM",
+    "IPL_INL",
+    "OPL_HFL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.1250000465661287,
+   "lateral_um_per_px": 9.868420660495758,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "doctr_spectralis": {
+   "axial_um": {
+    "ILM": 1.103,
+    "RNFL_GCL": 2.819,
+    "IPL_INL": 2.404,
+    "INL_OPL": 3.31,
+    "OPL_HFL": 1.398,
+    "BMEIS": 0.863,
+    "OB_RPE": 3.163
+   },
+   "lateral_um": -0.0,
+   "annotated": [
+    "ILM",
+    "RNFL_GCL",
+    "IPL_INL",
+    "INL_OPL",
+    "OPL_HFL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.8716697599738836,
+   "lateral_um_per_px": 11.731154285371304,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "a2a": {
+   "axial_um": {
+    "ILM": -0.978,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 0.0,
+    "INL_OPL": 0.0,
+    "OPL_HFL": 0.0,
+    "BMEIS": 0.0,
+    "OB_RPE": -1.464
+   },
+   "lateral_um": -0.0,
+   "annotated": [
+    "ILM",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.240000009536743,
+   "lateral_um_per_px": 6.699999809265137,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "hcms": {
+   "axial_um": {
+    "ILM": -3.643,
+    "RNFL_GCL": -6.926,
+    "IPL_INL": -6.574,
+    "INL_OPL": -2.157,
+    "OPL_HFL": -7.376,
+    "BMEIS": -6.28,
+    "OB_RPE": -9.319
+   },
+   "lateral_um": -0.0,
+   "annotated": [
+    "ILM",
+    "RNFL_GCL",
+    "IPL_INL",
+    "INL_OPL",
+    "OPL_HFL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.8716697692871094,
+   "lateral_um_per_px": 5.744846343994141,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "heg": {
+   "axial_um": {
+    "ILM": -4.044,
+    "RNFL_GCL": -5.909,
+    "IPL_INL": -4.303,
+    "INL_OPL": -2.14,
+    "OPL_HFL": -4.706,
+    "BMEIS": -3.7,
+    "OB_RPE": -5.515
+   },
+   "lateral_um": -0.0,
+   "annotated": [
+    "ILM",
+    "RNFL_GCL",
+    "IPL_INL",
+    "INL_OPL",
+    "OPL_HFL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.869999885559082,
+   "lateral_um_per_px": 11.0,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "oct5k": {
+   "axial_um": {
+    "ILM": 0.53,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 0.0,
+    "INL_OPL": -0.898,
+    "OPL_HFL": 0.0,
+    "BMEIS": -0.673,
+    "OB_RPE": -6.409
+   },
+   "lateral_um": 5.75,
+   "annotated": [
+    "ILM",
+    "INL_OPL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.87,
+   "lateral_um_per_px": 11.500000022351742,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "oct5k_r2": {
+   "axial_um": {
+    "ILM": 0.391,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 0.0,
+    "INL_OPL": -1.289,
+    "OPL_HFL": 0.0,
+    "BMEIS": -0.422,
+    "OB_RPE": -6.026
+   },
+   "lateral_um": 5.75,
+   "annotated": [
+    "ILM",
+    "INL_OPL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.87,
+   "lateral_um_per_px": 11.500000022351742,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  },
+  "oct5k_r3": {
+   "axial_um": {
+    "ILM": -0.046,
+    "RNFL_GCL": 0.0,
+    "IPL_INL": 0.0,
+    "INL_OPL": -1.409,
+    "OPL_HFL": 0.0,
+    "BMEIS": 1.474,
+    "OB_RPE": -5.24
+   },
+   "lateral_um": 5.75,
+   "annotated": [
+    "ILM",
+    "INL_OPL",
+    "BMEIS",
+    "OB_RPE"
+   ],
+   "axial_um_per_px": 3.87,
+   "lateral_um_per_px": 11.500000022351742,
+   "note": "stored lines relative to the edge reference; slots the dataset does not annotate are 0"
+  }
+ }
+}

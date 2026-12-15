@@ -1,0 +1,11 @@
+# Paper runs: the seven main boundaries of frame iowa. Everything else as injection.yaml.
+#   native model (S0):          arm=inj_S0 seed=0|1
+#   shifted model (S1v2):       arm=inj_S1v2_P{1,2,3}_d15p5
+#   random-shift control (S2b): arm=inj_S2b_d15p5 style.mode=discrete 'style.values=[-15.5,0.0,15.5]'
+#   ID model (S3b):             arm=inj_S0 style.prompt=dataset model.cond_dim=6 run_label=inj7/inj_S3b_seed0
+defaults:
+  - injection
+  - _self_
+
+loss_slots: main
+run_label: inj7/${arm}_seed${seed}

@@ -1,0 +1,338 @@
+{
+ "arm": "inj_S2b_d15p5",
+ "doc": "Label operations of the bias injection family (claude_reports/bias_injection_protocol.md, section 6).",
+ "config": {
+  "scenario": "S2b",
+  "D_um": 15.5,
+  "note": "shift drawn per B-scan access in training (style.mode=discrete)"
+ },
+ "base": "native",
+ "sign_convention": "audit: beta = edge - line; beta > 0 moves the lines UP by beta um",
+ "datasets": {
+  "octa500_6mm": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "octa500_3mm": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "doctr_spectralis": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 6,
+     "slot": null,
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 7,
+     "slot": "OS_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 8,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "a2a": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "hcms": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": null,
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 6,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 7,
+     "slot": "OS_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 8,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "heg": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 6,
+     "slot": "OS_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 7,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "oct5k": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  }
+ }
+}

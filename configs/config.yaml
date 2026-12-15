@@ -1,0 +1,80 @@
+# simple_sdnet supervised training, three annotation-convention arms (see train.py).
+arm: native            # native | fixed | edge -> data/label_ops/<arm>.json
+frame: v1              # boundary frame (simple_sdnet/frame.py FRAMES): v1 | iowa
+splits_json: null      # null = data/splits.json; relative paths are relative to the repo
+
+train_datasets: [octa500_6mm, octa500_3mm, doctr_spectralis, a2a, hcms, heg, oct5k]
+val_datasets: ${train_datasets}
+data_root: ${oc.env:OCT_DATA_ROOT}   # converted datasets (<root>/<DATASET>_sitk/...)
+
+# data
+# Every B-scan is resampled (B-scan plane only) to a common pixel spacing before the crop:
+# median over datasets of the per-dataset median spacing (data/target_spacing.json,
+# simple_sdnet/tools/make_target_spacing.py). null = source pixels.
+target_spacing_um: [3.87, 11.0]    # (axial, lateral) um/px; HEG lateral = 11 um (frame.py override)
+image_height: 352                  # 1.36 mm at 3.87 um; every dataset >= 429 rows after resampling
+image_width: 256                   # 2.82 mm at 11 um; narrowest dataset (OCTA500 3mm) is 273 px -> no stretch / pad
+min_valid_frac: 0.5                # B-scan kept if ILM and BM are annotated in >= this share of columns
+sampling_alpha: 0.5                # dataset drawn with probability ~ n_bscans ** alpha (0 = equal, 1 = by size)
+val_max_bscans_per_dataset: 1000   # evenly spaced, deterministic subset per dataset
+batch_size: 16
+num_workers: 12
+
+# schedule
+steps_per_epoch: 1000
+max_epochs: 40
+seed: 0
+
+model:
+  backbone: efficientnet-b5
+  encoder_weights: imagenet
+  feat_channels: 64
+  head_channels: 32
+  head_kernel_size: 11
+  cond_dim: 0          # > 0: FiLM conditioning on the decoder (style prompt / dataset one-hot; model.SimpleSDNet)
+  film_sites: all      # all | subset of [dec0..dec4, unet_out, head] (model.FILM_SITES), e.g. [head]
+loss:
+  type: huber          # huber | ce (cross-entropy on the column depth distribution, model.boundary_nll)
+  huber_delta: 0.5
+readout: ordered       # validation positions: ordered (soft-argmax + enforce_order) | raw (each slot's own soft-argmax)
+optim:
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 500
+
+accelerator: gpu
+devices: 1
+precision: 32
+logger: csv            # csv | csv+wandb
+
+# SVDNA style transfer in training (data.svdna). mode: null | cross (donor dataset uniform over all
+# training datasets, own included: style independent of the dataset) | within (donor from the own
+# dataset: same degradation, style stays dataset-typical; control). Every sample is transferred.
+svdna:
+  mode: null
+  k_min: 20
+  k_max: 50
+  bank_per_dataset: 256   # donors: random B-scans per dataset, drawn once into a shared bank (speed)
+  extra_donor_folders: [] # image-only donor pools under data_root (cross mode), e.g. [RETOUCH_sitk/Cirrus] (arm D)
+
+# Style prompt (simple_sdnet/style.py). mode: null | random | discrete
+# (a new style per B-scan access, independent of the dataset); prompt: null | style | zero | dataset.
+style:
+  mode: null
+  prompt: null
+  common_um: 15.0         # c ~ U(-common_um, common_um), the shift shared by all main slots
+  slot_um: 5.0            # d_k ~ U(-slot_um, slot_um), per main slot
+  lateral_um: 11.0        # lateral shift ~ U(-lateral_um, lateral_um)
+  p_anchor: 0.25          # share of draws that take one of the training anchor styles instead
+  anchors: data/style_anchors.json
+  values: null            # mode discrete (random-shift control): one of these shifts (um) per B-scan access, all main slots
+loss_slots: all           # all | main (the 7 edge-harmonised slots of frame iowa) | [slot names]
+single_source_ok: []      # loss slots allowed to have ONE training source (frame.check)
+
+run_label: ${arm}      # output folder / result key
+output_dir: outputs/${run_label}/${now:%Y-%m-%d_%H-%M-%S}
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

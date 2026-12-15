@@ -1,0 +1,331 @@
+{
+ "arm": "fixed",
+ "doc": "Write the per-arm label operations of the three convention experiments to data/label_ops/.\n\nEach arm lists, per training dataset and per STORED line, a row shift (px, + = deeper) and one\nlateral shift per dataset (columns; new(x) = line(x - s), as sanity_checks.shift_x). They are\napplied to the stored boundaries before any augmentation (simple_sdnet.data.LabelFrame).\n\n  native  the labels as stored. Nothing changed.\n  fixed   deterministic storage / geometry errors removed (report section 0):\n            * 1-based MATLAB row index stored unchanged -> -1 px on every line:\n              A2A, HCMS (confirmed), HEG (likely)          [report 1e, conventions_all.INDEX_SHIFT]\n            * OCT5k labels half a column off the image (resize centre/edge mix-up)\n              -> lateral -0.5 column                       [report 0b, sanity_checks shift scan]\n  edge    fixed + every harmonised line moved onto the image edge of its interface: the steepest\n          rise / fall of the intensity profile (bootstrap_conventions.EDGE). The offset per\n          (dataset, line) is the median over healthy B-scans of (edge - index-corrected line),\n          from the audit's per-B-scan landmarks (all_surfaces_landmarks_indexcorrected_healthy.json);\n          OCTA500 3mm from octa500_fov_check.json (the audit measured only 6mm, and 3mm differs by\n          ~3 px). A line is moved only if its 95% cluster-bootstrap CI is at most MAX_CI_PX wide and\n          the median is not at the search-window limit; otherwise it keeps its `fixed` position and\n          the reason is written down. The two inner-RPE slots are not moved: OS_RPE has no single\n          edge (it sits in a dark gap above the RPE), and the IB_RPE rise is not robust (95% CI\n          1.3-4.7 px wide in 3 of its 4 sets). So 7 interfaces are harmonised: ILM, RNFL/GCL,\n          IPL/INL, INL/OPL, OPL/ONL, EZ onset, BM.\n\nNo model output enters these numbers.\n\nRun locally or on ailab2 (numpy only):  python3 simple_sdnet/tools/make_label_ops.py",
+ "datasets": {
+  "octa500_6mm": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "octa500_3mm": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "doctr_spectralis": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 5,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 6,
+     "slot": null,
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 7,
+     "slot": "OS_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 8,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  },
+  "a2a": {
+   "row_shift_px": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 1,
+     "slot": "IB_RPE",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 2,
+     "slot": "BM",
+     "index_shift_px": -1.0
+    }
+   ]
+  },
+  "hcms": {
+   "row_shift_px": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 5,
+     "slot": null,
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 6,
+     "slot": "EZ",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 7,
+     "slot": "OS_RPE",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 8,
+     "slot": "BM",
+     "index_shift_px": -1.0
+    }
+   ]
+  },
+  "heg": {
+   "row_shift_px": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "col_shift": 0.0,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 1,
+     "slot": "RNFL_GCL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 2,
+     "slot": "IPL_INL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 3,
+     "slot": "INL_OPL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 4,
+     "slot": "OPL_ONL",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 5,
+     "slot": "EZ",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 6,
+     "slot": "OS_RPE",
+     "index_shift_px": -1.0
+    },
+    {
+     "index": 7,
+     "slot": "BM",
+     "index_shift_px": -1.0
+    }
+   ]
+  },
+  "oct5k": {
+   "row_shift_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "col_shift": -0.5,
+   "lines": [
+    {
+     "index": 0,
+     "slot": "ILM",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 1,
+     "slot": "INL_OPL",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 2,
+     "slot": "EZ",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 3,
+     "slot": "IB_RPE",
+     "index_shift_px": 0.0
+    },
+    {
+     "index": 4,
+     "slot": "BM",
+     "index_shift_px": 0.0
+    }
+   ]
+  }
+ }
+}

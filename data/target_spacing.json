@@ -1,0 +1,115 @@
+{
+ "_doc": "Common B-scan-plane pixel spacing for training: the median over DATASETS of each dataset's median.",
+ "rule": "median over datasets of per-dataset medians",
+ "target_spacing_um": {
+  "axial": 3.869999885559082,
+  "lateral": 11.0
+ },
+ "datasets": {
+  "octa500_6mm": {
+   "n_volumes": 300,
+   "axial_um_median": 3.1250000465661287,
+   "lateral_um_median": 14.999999664723873,
+   "axial_um_range": [
+    3.1250000465661287,
+    3.1250000465661287
+   ],
+   "lateral_um_range": [
+    14.999999664723873,
+    14.999999664723873
+   ],
+   "resampled_height_px_min": 517,
+   "resampled_width_px_min": 545
+  },
+  "octa500_3mm": {
+   "n_volumes": 200,
+   "axial_um_median": 3.1250000465661287,
+   "lateral_um_median": 9.868420660495758,
+   "axial_um_range": [
+    3.1250000465661287,
+    3.1250000465661287
+   ],
+   "lateral_um_range": [
+    9.868420660495758,
+    9.868420660495758
+   ],
+   "resampled_height_px_min": 517,
+   "resampled_width_px_min": 273
+  },
+  "doctr_spectralis": {
+   "n_volumes": 92,
+   "axial_um_median": 3.8716697599738836,
+   "lateral_um_median": 11.731154285371304,
+   "axial_um_range": [
+    3.8716697599738836,
+    3.8716697599738836
+   ],
+   "lateral_um_range": [
+    11.123379692435265,
+    13.255447149276733
+   ],
+   "resampled_height_px_min": 496,
+   "resampled_width_px_min": 518
+  },
+  "hcms": {
+   "n_volumes": 35,
+   "axial_um_median": 3.8716697692871094,
+   "lateral_um_median": 5.744846343994141,
+   "axial_um_range": [
+    3.867251396179199,
+    3.8716697692871094
+   ],
+   "lateral_um_range": [
+    5.549525260925293,
+    6.188902854919434
+   ],
+   "resampled_height_px_min": 496,
+   "resampled_width_px_min": 517
+  },
+  "heg": {
+   "n_volumes": 10,
+   "axial_um_median": 3.869999885559082,
+   "lateral_um_median": 11.0,
+   "axial_um_range": [
+    3.869999885559082,
+    3.869999885559082
+   ],
+   "lateral_um_range": [
+    11.0,
+    11.0
+   ],
+   "resampled_height_px_min": 496,
+   "resampled_width_px_min": 543
+  },
+  "oct5k": {
+   "n_volumes": 60,
+   "axial_um_median": 3.87,
+   "lateral_um_median": 11.500000022351742,
+   "axial_um_range": [
+    3.87,
+    3.87
+   ],
+   "lateral_um_range": [
+    11.500000022351742,
+    11.500000022351742
+   ],
+   "resampled_height_px_min": 496,
+   "resampled_width_px_min": 535
+  },
+  "a2a": {
+   "n_volumes": 384,
+   "axial_um_median": 3.240000009536743,
+   "lateral_um_median": 6.699999809265137,
+   "axial_um_range": [
+    3.240000009536743,
+    3.240000009536743
+   ],
+   "lateral_um_range": [
+    6.699999809265137,
+    6.699999809265137
+   ],
+   "resampled_height_px_min": 429,
+   "resampled_width_px_min": 609
+  }
+ }
+}
